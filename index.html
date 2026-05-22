@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Real-Time Analysis & Telemetry Dashboard</title>
+    <meta name="description" content="Live real-time Formula 1 circuit tracker, physics simulation, and interactive driver telemetry dashboard.">
+    <!-- Google Fonts: Outfit & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER / CONTROLS PANEL -->
+        <header class="app-header glass-panel">
+            <div class="logo-area">
+                <div class="f1-red-bar"></div>
+                <div class="brand-text">
+                    <h1>F1 TELEMETRY</h1>
+                    <span class="sub-brand">LIVE ANALYSIS ENGINE</span>
+                </div>
+            </div>
+            
+            <!-- Global Race Info -->
+            <div class="global-info-grid">
+                <div class="info-card">
+                    <span class="info-label">LAP</span>
+                    <span class="info-value" id="global-lap">14/53</span>
+                </div>
+                <div class="info-card">
+                    <span class="info-label">TRACK TEMP</span>
+                    <span class="info-value" id="track-temp">42.8°C</span>
+                </div>
+                <div class="info-card">
+                    <span class="info-label">AIR TEMP</span>
+                    <span class="info-value" id="air-temp">28.4°C</span>
+                </div>
+                <div class="info-card">
+                    <span class="info-label">RAIN PROB</span>
+                    <span class="info-value text-blue" id="rain-prob">12%</span>
+                </div>
+            </div>
+
+            <!-- Race Control Flag Center -->
+            <div class="flag-center">
+                <span class="control-label">RACE STATUS</span>
+                <div class="flag-buttons">
+                    <button class="flag-btn btn-green active" id="flag-green" onclick="setRaceFlag('GREEN')">
+                        <span class="flag-dot"></span> GREEN
+                    </button>
+                    <button class="flag-btn btn-yellow" id="flag-yellow" onclick="setRaceFlag('YELLOW')">
+                        <span class="flag-dot"></span> YELLOW (S2)
+                    </button>
+                    <button class="flag-btn btn-vsc" id="flag-vsc" onclick="setRaceFlag('VSC')">
+                        <span class="flag-dot"></span> V.S.C.
+                    </button>
+                    <button class="flag-btn btn-sc" id="flag-sc" onclick="setRaceFlag('SC')">
+                        <span class="flag-dot"></span> SAFETY CAR
+                    </button>
+                    <button class="flag-btn btn-red" id="flag-red" onclick="setRaceFlag('RED')">
+                        <span class="flag-dot"></span> RED FLAG
+                    </button>
+                </div>
+            </div>
+
+            <!-- Simulation Configuration & Data Source Toggle -->
+            <div class="sim-config">
+                <div class="source-toggle-container">
+                    <span class="control-label">DATA SOURCE</span>
+                    <div class="source-buttons">
+                        <button class="source-btn active" id="source-sim" onclick="setDataSource('SIM')">SIMULATOR</button>
+                        <button class="source-btn" id="source-live" onclick="setDataSource('LIVE')">LIVE F1 API</button>
+                    </div>
+                </div>
+                <div class="speed-slider-container" id="sim-speed-slider">
+                    <span class="control-label">SIM SPEED: <span id="speed-multiplier-val">2x</span></span>
+                    <input type="range" id="speed-multiplier" min="1" max="10" value="2" step="1" oninput="updateSimSpeed(this.value)">
+                </div>
+                <button class="action-btn btn-primary" id="btn-restart" onclick="restartRace()">
+                    RESTART
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT PANEL: LIVE LEADERBOARD -->
+            <section class="panel-left glass-panel flex-column">
+                <div class="panel-header">
+                    <h2>LIVE LEADERBOARD</h2>
+                    <span class="badge" id="session-type">RACE - LIVE</span>
+                </div>
+                <div class="leaderboard-container flex-grow overflow-y">
+                    <table class="leaderboard-table" id="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th class="text-center">POS</th>
+                                <th>DRIVER</th>
+                                <th>TEAM</th>
+                                <th>GAP</th>
+                                <th>INTERVAL</th>
+                                <th class="text-center">TYRE</th>
+                                <th class="text-center">PITS</th>
+                                <th>LAST LAP</th>
+                                <th>BEST LAP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Populated dynamically via app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- CENTER PANEL: LIVE TRACK TRACKER & LOGS -->
+            <section class="panel-center flex-column mobile-active">
+                <!-- LIVE TRACK VISUALIZER -->
+                <div class="track-card glass-panel flex-grow flex-column">
+                    <div class="panel-header">
+                        <div class="title-with-subtitle">
+                            <h2>SILVERSTONE CIRCUIT</h2>
+                            <span class="subtitle">LIVE TRACK POSITIONS</span>
+                        </div>
+                        <!-- Mini Track Stats Legend -->
+                        <div class="track-legend">
+                            <span class="legend-item"><span class="legend-dot s1-dot"></span> S1</span>
+                            <span class="legend-item"><span class="legend-dot s2-dot"></span> S2</span>
+                            <span class="legend-item"><span class="legend-dot s3-dot"></span> S3</span>
+                            <span class="legend-item"><span class="legend-dot drs-dot"></span> DRS ZONE</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper flex-grow flex-center" id="canvas-wrapper">
+                        <!-- Responsive interactive canvas -->
+                        <canvas id="track-canvas" width="700" height="500"></canvas>
+                        <!-- Dynamic overlay for hovered driver details -->
+                        <div class="driver-canvas-tooltip" id="canvas-tooltip">
+                            <div class="tooltip-header">
+                                <span class="tooltip-driver" id="tooltip-driver">VER</span>
+                                <span class="tooltip-team" id="tooltip-team">RED BULL</span>
+                            </div>
+                            <div class="tooltip-row">
+                                <span class="tooltip-label">SPEED</span>
+                                <span class="tooltip-value" id="tooltip-speed">312 km/h</span>
+                            </div>
+                            <div class="tooltip-row">
+                                <span class="tooltip-label">GEAR</span>
+                                <span class="tooltip-value font-mono" id="tooltip-gear">8</span>
+                            </div>
+                            <div class="tooltip-row">
+                                <span class="tooltip-label">SECTOR</span>
+                                <span class="tooltip-value" id="tooltip-sector">Sector 2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EVENT DIRECTOR & COMMUNICATIONS LOG -->
+                <div class="logs-card glass-panel">
+                    <div class="panel-header">
+                        <h2>RACE CONTROL COMMUNICATIONS</h2>
+                        <span class="blinker-green"></span>
+                    </div>
+                    <div class="logs-container" id="logs-container">
+                        <!-- Populated dynamically via events in app.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: DETAILED TELEMETRY & STRATEGY -->
+            <section class="panel-right glass-panel flex-column">
+                <div class="panel-header">
+                    <h2>DRIVER TELEMETRY</h2>
+                    <span class="driver-accent-badge" id="telemetry-driver-badge">P1</span>
+                </div>
+
+                <!-- Selected Driver Header -->
+                <div class="selected-driver-banner">
+                    <div class="driver-details">
+                        <div class="driver-name-row">
+                            <span class="driver-number" id="tel-driver-number">33</span>
+                            <span class="driver-full-name" id="tel-driver-name">Max Verstappen</span>
+                        </div>
+                        <span class="driver-team-name" id="tel-driver-team">RED BULL RACING</span>
+                    </div>
+                    <!-- Tire Info -->
+                    <div class="tyre-badge-container">
+                        <span class="tyre-circle" id="tel-tyre-circle">M</span>
+                        <div class="tyre-info-text">
+                            <span class="tyre-wear-text" id="tel-tyre-wear">12% Wear</span>
+                            <span class="tyre-wear-label">TYRE AGE: 11 LAPS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Core Telemetry Dials Grid -->
+                <div class="telemetry-core-grid">
+                    <!-- Gear Selector (Centerpiece) -->
+                    <div class="telemetry-gauge-card gear-card flex-center flex-column">
+                        <span class="gauge-label">GEAR</span>
+                        <span class="gear-number font-mono" id="tel-gear">8</span>
+                        <div class="rpm-lights-bar" id="rpm-lights-container">
+                            <!-- 10 segments of rev indicator lights -->
+                            <div class="rpm-light"></div>
+                            <div class="rpm-light"></div>
+                            <div class="rpm-light"></div>
+                            <div class="rpm-light"></div>
+                            <div class="rpm-light"></div>
+                            <div class="rpm-light font-green"></div>
+                            <div class="rpm-light font-green"></div>
+                            <div class="rpm-light font-red"></div>
+                            <div class="rpm-light font-red"></div>
+                            <div class="rpm-light font-purple"></div>
+                        </div>
+                        <span class="rpm-value font-mono"><span id="tel-rpm">11,842</span> <span class="unit">RPM</span></span>
+                    </div>
+
+                    <!-- Speed Dial -->
+                    <div class="telemetry-gauge-card speed-card flex-center flex-column">
+                        <span class="gauge-label">SPEED</span>
+                        <span class="speed-value font-mono" id="tel-speed">315</span>
+                        <span class="speed-unit">KM/H</span>
+                        <div class="speed-radial-bar">
+                            <div class="fill-bar" id="speed-fill-bar" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pedals (Throttle & Brake) -->
+                <div class="pedal-inputs-card">
+                    <div class="pedal-row">
+                        <div class="pedal-label">THROTTLE</div>
+                        <div class="pedal-track">
+                            <div class="pedal-fill throttle-fill" id="tel-throttle" style="width: 100%;"></div>
+                        </div>
+                        <div class="pedal-value font-mono" id="tel-throttle-val">100%</div>
+                    </div>
+                    <div class="pedal-row">
+                        <div class="pedal-label">BRAKE</div>
+                        <div class="pedal-track">
+                            <div class="pedal-fill brake-fill" id="tel-brake" style="width: 0%;"></div>
+                        </div>
+                        <div class="pedal-value font-mono" id="tel-brake-val">0%</div>
+                    </div>
+                </div>
+
+                <!-- ERS & Fuel Stats -->
+                <div class="strategy-stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-header">
+                            <span class="stat-label">ERS BATTERY</span>
+                            <span class="stat-value font-mono text-yellow" id="tel-ers">74%</span>
+                        </div>
+                        <div class="ers-battery-container">
+                            <!-- ERS segments -->
+                            <div class="ers-cell active"></div>
+                            <div class="ers-cell active"></div>
+                            <div class="ers-cell active"></div>
+                            <div class="ers-cell active"></div>
+                            <div class="ers-cell active"></div>
+                            <div class="ers-cell"></div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-header">
+                            <span class="stat-label">FUEL LAP EXP</span>
+                            <span class="stat-value font-mono" id="tel-fuel">+0.14</span>
+                        </div>
+                        <span class="stat-subtext font-mono">18.4 kg remaining</span>
+                    </div>
+                </div>
+
+                <!-- Real-time Telemetry Charts -->
+                <div class="telemetry-chart-container flex-grow flex-column">
+                    <div class="chart-header">
+                        <span class="chart-title">LIVE SPEED PROFILE (DRIVEN LAP)</span>
+                        <span class="chart-subtitle font-mono">SECTOR S1-S3 SPEED (KM/H)</span>
+                    </div>
+                    <div class="canvas-chart-wrapper flex-grow">
+                        <canvas id="telemetry-chart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+
+                <!-- CONSTRUCTORS STANDINGS WIDGET -->
+                <div class="constructors-standings-card">
+                    <div class="panel-header">
+                        <h2>CONSTRUCTORS</h2>
+                    </div>
+                    <div class="constructor-list" id="constructor-list">
+                        <!-- Populated dynamically via app.js -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Mobile Tab Navigation Bar -->
+        <div class="mobile-nav-tabs">
+            <button class="nav-tab-btn" id="tab-leaderboard" onclick="switchMobileTab('leaderboard')">LEADERBOARD</button>
+            <button class="nav-tab-btn active" id="tab-track" onclick="switchMobileTab('track')">TRACK MAP</button>
+            <button class="nav-tab-btn" id="tab-telemetry" onclick="switchMobileTab('telemetry')">TELEMETRY</button>
+        </div>
+    </div>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>

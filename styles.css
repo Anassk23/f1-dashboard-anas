@@ -1,0 +1,1148 @@
+/* CSS Reset & Variable Definitions */
+:root {
+    --bg-primary: #f4f1ea; /* Soft warm luxury sand/beige */
+    --bg-secondary: rgba(255, 255, 255, 0.72); /* Translucent white milk glass */
+    --panel-border: rgba(184, 172, 152, 0.28); /* Warm sand border */
+    --panel-glow: rgba(225, 43, 26, 0.04);
+    
+    /* Brand Colors */
+    --f1-red: #e12b1a; /* Vibrant racing crimson red */
+    --f1-red-dim: rgba(225, 43, 26, 0.08);
+    --text-white: #262421; /* High-contrast warm charcoal for readability */
+    --text-muted: #807a70; /* Sophisticated warm gray-sand */
+    --text-gray: #4d4943; /* Intermediate dark sand */
+    
+    /* Status & Sectors */
+    --purple-fastest: #a100c9; /* Premium royal amethyst purple */
+    --green-personal: #009639; /* Rich racing green */
+    --yellow-sector: #cca000; /* Warm gold/bronze sector marker */
+    --blue-medium: #0054b4; /* Deep royal sapphire blue */
+    --wet-cyan: #0095a8; /* Deep lagoon cyan */
+    
+    /* Font Stacks */
+    --font-sans: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Layout Sizes */
+    --header-height: 72px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-white);
+    font-family: var(--font-sans);
+    height: 100vh;
+    overflow: hidden;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(225, 43, 26, 0.05) 0%, transparent 45%);
+}
+
+/* Scrollbars styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.03);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 24, 1, 0.25);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--f1-red);
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(139, 126, 105, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-panel:hover {
+    border-color: rgba(255, 24, 1, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(139, 126, 105, 0.18), 0 0 12px var(--panel-glow);
+}
+
+/* Helpers */
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+.flex-grow {
+    flex: 1;
+}
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.overflow-y {
+    overflow-y: auto;
+}
+.font-mono {
+    font-family: var(--font-mono);
+}
+.text-blue { color: var(--blue-medium) !important; }
+.text-yellow { color: var(--yellow-sector) !important; }
+.text-green { color: var(--green-personal) !important; }
+.text-purple { color: var(--purple-fastest) !important; }
+.text-center { text-align: center; }
+
+/* -------------------------------------------------------------
+   APP CONTAINER LAYOUT
+------------------------------------------------------------- */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 12px;
+    gap: 12px;
+}
+
+/* -------------------------------------------------------------
+   HEADER & GLOBAL CONTROLS
+------------------------------------------------------------- */
+.app-header {
+    height: var(--header-height);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.f1-red-bar {
+    width: 6px;
+    height: 38px;
+    background-color: var(--f1-red);
+    border-radius: 3px;
+    box-shadow: 0 0 8px var(--f1-red);
+}
+.brand-text h1 {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+.brand-text .sub-brand {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Global stats */
+.global-info-grid {
+    display: flex;
+    gap: 20px;
+}
+.info-card {
+    display: flex;
+    flex-direction: column;
+}
+.info-label {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.info-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-white);
+    font-family: var(--font-mono);
+}
+
+/* Flag controls */
+.flag-center {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.control-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+.flag-buttons {
+    display: flex;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+}
+.flag-btn {
+    padding: 6px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-gray);
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+.flag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Active flag styles */
+.flag-btn.btn-green.active {
+    background: rgba(0, 230, 118, 0.15);
+    color: var(--green-personal);
+    text-shadow: 0 0 8px rgba(0, 230, 118, 0.5);
+}
+.flag-btn.btn-yellow.active {
+    background: rgba(255, 234, 0, 0.15);
+    color: var(--yellow-sector);
+    text-shadow: 0 0 8px rgba(255, 234, 0, 0.5);
+    animation: pulse-border 1.5s infinite alternate;
+}
+.flag-btn.btn-vsc.active {
+    background: rgba(255, 234, 0, 0.1);
+    color: var(--yellow-sector);
+    border: 1px dashed var(--yellow-sector);
+    text-shadow: 0 0 8px var(--yellow-sector);
+    animation: flash 1s infinite;
+}
+.flag-btn.btn-sc.active {
+    background: rgba(255, 234, 0, 0.2);
+    color: var(--yellow-sector);
+    border: 1px solid var(--yellow-sector);
+    box-shadow: 0 0 8px rgba(255, 234, 0, 0.2);
+    animation: flash 0.8s infinite;
+}
+.flag-btn.btn-red.active {
+    background: rgba(255, 24, 1, 0.2);
+    color: var(--f1-red);
+    text-shadow: 0 0 8px var(--f1-red);
+    animation: flash-red 0.5s infinite;
+}
+
+/* Sim config */
+.sim-config {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.speed-slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 120px;
+}
+.speed-slider-container input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+}
+.speed-slider-container input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--f1-red);
+    cursor: pointer;
+    box-shadow: 0 0 6px var(--f1-red);
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-primary {
+    background: var(--f1-red);
+    color: var(--text-white);
+    box-shadow: 0 0 10px rgba(255, 24, 1, 0.4);
+}
+.btn-primary:hover {
+    background: #ff3c28;
+    box-shadow: 0 0 14px rgba(255, 24, 1, 0.6);
+}
+
+/* -------------------------------------------------------------
+   MAIN GRID ARCHITECTURE
+------------------------------------------------------------- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr 340px;
+    grid-template-rows: calc(100vh - var(--header-height) - 36px);
+    gap: 12px;
+}
+
+/* Panel Header styling */
+.panel-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.panel-header h2 {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--text-gray);
+}
+.badge {
+    padding: 2px 8px;
+    background: var(--f1-red-dim);
+    color: var(--f1-red);
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 24, 1, 0.2);
+    letter-spacing: 0.5px;
+}
+
+/* -------------------------------------------------------------
+   LEFT SIDEBAR: LEADERBOARD
+------------------------------------------------------------- */
+.leaderboard-container {
+    padding: 4px;
+}
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+}
+.leaderboard-table th {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--panel-border);
+    text-align: left;
+}
+.leaderboard-table td {
+    padding: 11px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    color: var(--text-gray);
+}
+
+/* Leaderboard rows styling */
+.driver-row {
+    cursor: pointer;
+    transition: background 0.15s ease, border-left-color 0.15s ease;
+    border-left: 3px solid transparent;
+}
+.driver-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+.driver-row.selected {
+    background: rgba(255, 24, 1, 0.04);
+    border-left-color: var(--f1-red);
+}
+.driver-row.selected td {
+    color: var(--text-white);
+}
+
+.pos-cell {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 12px;
+}
+.driver-cell {
+    display: flex;
+    flex-direction: column;
+}
+.driver-code {
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+.driver-sub {
+    font-size: 9px;
+    color: var(--text-muted);
+}
+.team-cell {
+    font-size: 10px;
+    font-weight: 600;
+}
+.gap-cell {
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+/* Tyre icons */
+.tyre-badge {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-weight: 900;
+    font-size: 9px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+.tyre-soft { background-color: #f44336; color: #fff; box-shadow: 0 0 6px #f44336; }
+.tyre-medium { background-color: #ffeb3b; color: #000; box-shadow: 0 0 6px #ffeb3b; }
+.tyre-hard { background-color: #eceff1; color: #000; box-shadow: 0 0 6px #eceff1; }
+.tyre-intermediate { background-color: #4caf50; color: #fff; box-shadow: 0 0 6px #4caf50; }
+.tyre-wet { background-color: #2196f3; color: #fff; box-shadow: 0 0 6px #2196f3; }
+
+.pit-badge {
+    display: inline-block;
+    padding: 1px 4px;
+    background: rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    border-radius: 3px;
+    font-weight: 700;
+}
+.pit-badge.pitting {
+    background: var(--f1-red);
+    color: #fff;
+    animation: flash 0.6s infinite;
+}
+
+/* -------------------------------------------------------------
+   CENTER PANEL: CANVAS VISUALIZER & LOGS
+------------------------------------------------------------- */
+.panel-center {
+    gap: 12px;
+}
+.track-card {
+    position: relative;
+}
+.canvas-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+}
+#track-canvas {
+    background-color: transparent;
+    cursor: crosshair;
+}
+
+/* Map legend */
+.track-legend {
+    display: flex;
+    gap: 12px;
+}
+.legend-item {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.legend-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+.s1-dot { background-color: var(--purple-fastest); }
+.s2-dot { background-color: var(--green-personal); }
+.s3-dot { background-color: var(--yellow-sector); }
+.drs-dot { background-color: #00e5ff; }
+
+/* Tooltip overlay on track hover */
+.driver-canvas-tooltip {
+    position: absolute;
+    background: rgba(244, 241, 234, 0.96);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    width: 140px;
+    box-shadow: 0 6px 20px rgba(139, 126, 105, 0.16);
+    pointer-events: none;
+    display: none;
+    z-index: 100;
+    font-size: 11px;
+}
+.tooltip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+.tooltip-driver {
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--f1-red);
+}
+.tooltip-team {
+    font-size: 8px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+.tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+.tooltip-label {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 700;
+}
+.tooltip-value {
+    color: var(--text-white);
+    font-weight: 700;
+}
+
+/* Event Logs Card */
+.logs-card {
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+}
+.logs-container {
+    padding: 10px 18px;
+    overflow-y: auto;
+    flex-grow: 1;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.log-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: slide-in 0.25s ease-out;
+}
+.log-timestamp {
+    color: var(--text-muted);
+    font-weight: 500;
+    min-width: 60px;
+}
+.log-text {
+    color: var(--text-gray);
+    line-height: 1.3;
+}
+.log-red { color: #f44336; font-weight: 600; }
+.log-yellow { color: #ffeb3b; font-weight: 600; }
+.log-purple { color: #e040fb; font-weight: 700; }
+.log-green { color: #00e676; font-weight: 600; }
+
+/* -------------------------------------------------------------
+   RIGHT SIDEBAR: TELEMETRY
+------------------------------------------------------------- */
+.panel-right {
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.driver-accent-badge {
+    padding: 2px 8px;
+    background: var(--f1-red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    border-radius: 4px;
+    box-shadow: 0 0 6px var(--f1-red);
+}
+
+.selected-driver-banner {
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--panel-border);
+}
+.driver-number {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--f1-red);
+    margin-right: 6px;
+}
+.driver-full-name {
+    font-size: 14px;
+    font-weight: 800;
+}
+.driver-team-name {
+    font-size: 9px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tyre-badge-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.tyre-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: #000;
+    background: #fff;
+}
+.tyre-wear-text {
+    font-size: 10.5px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+.tyre-wear-label {
+    font-size: 8px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+/* Core Telemetry Gauges Grid */
+.telemetry-core-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 4px 18px;
+}
+.telemetry-gauge-card {
+    height: 100px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+.gauge-label {
+    font-size: 8px;
+    color: var(--text-muted);
+    font-weight: 800;
+    letter-spacing: 1px;
+    position: absolute;
+    top: 6px;
+    left: 8px;
+}
+
+/* Gear select */
+.gear-number {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--text-white);
+    margin-top: 4px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+.rpm-lights-bar {
+    width: 80%;
+    height: 4px;
+    display: flex;
+    gap: 2px;
+    margin-top: 2px;
+}
+.rpm-light {
+    flex: 1;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 1px;
+    transition: background 0.1s ease;
+}
+.rpm-light.active {
+    background-color: #2196f3; /* Default blue */
+}
+.rpm-light.active.font-green { background-color: var(--green-personal); }
+.rpm-light.active.font-red { background-color: var(--f1-red); }
+.rpm-light.active.font-purple { background-color: var(--purple-fastest); }
+
+.rpm-value {
+    font-size: 10px;
+    color: var(--text-gray);
+    margin-top: 2px;
+}
+.rpm-value .unit {
+    font-size: 8px;
+    color: var(--text-muted);
+}
+
+/* Speed select */
+.speed-value {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--f1-red);
+    margin-top: 10px;
+    text-shadow: 0 0 10px rgba(255, 24, 1, 0.15);
+}
+.speed-unit {
+    font-size: 8px;
+    color: var(--text-muted);
+    font-weight: 800;
+}
+.speed-radial-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+.fill-bar {
+    height: 100%;
+    background: var(--f1-red);
+    box-shadow: 0 0 6px var(--f1-red);
+    transition: width 0.1s ease;
+}
+
+/* Pedals (Throttle & Brake) */
+.pedal-inputs-card {
+    padding: 6px 18px;
+}
+.pedal-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.pedal-label {
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--text-muted);
+    min-width: 60px;
+}
+.pedal-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+.pedal-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.1s ease;
+}
+.throttle-fill { background: var(--green-personal); box-shadow: 0 0 6px var(--green-personal); }
+.brake-fill { background: var(--f1-red); box-shadow: 0 0 6px var(--f1-red); }
+.pedal-value {
+    font-size: 10px;
+    min-width: 32px;
+    text-align: right;
+}
+
+/* Battery & Fuel */
+.strategy-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 4px 18px;
+}
+.stat-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--panel-border);
+    border-radius: 6px;
+    padding: 8px;
+}
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.stat-label {
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+.stat-value {
+    font-size: 11.5px;
+    font-weight: 800;
+}
+.ers-battery-container {
+    display: flex;
+    gap: 2px;
+    height: 6px;
+}
+.ers-cell {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1px;
+}
+.ers-cell.active {
+    background: #ffeb3b;
+    box-shadow: 0 0 4px #ffeb3b;
+}
+.stat-subtext {
+    font-size: 9px;
+    color: var(--text-muted);
+}
+
+/* Charts Wrapper */
+.telemetry-chart-container {
+    padding: 6px 18px;
+}
+.chart-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 6px;
+}
+.chart-title {
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--text-gray);
+    letter-spacing: 0.5px;
+}
+.chart-subtitle {
+    font-size: 8px;
+    color: var(--text-muted);
+}
+.canvas-chart-wrapper {
+    position: relative;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Constructors widget */
+.constructors-standings-card {
+    padding: 4px 18px 0;
+    border-top: 1px solid var(--panel-border);
+    margin-top: auto;
+}
+.constructors-standings-card .panel-header {
+    padding: 4px 0 8px;
+    border: none;
+}
+.constructor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.constructor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    padding: 4px 6px;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 4px;
+}
+.constructor-team {
+    font-weight: 700;
+}
+.constructor-points {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------
+   ANIMATIONS & KEYFRAMES
+------------------------------------------------------------- */
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+@keyframes flash-red {
+    0%, 100% { 
+        background: rgba(255, 24, 1, 0.2); 
+        box-shadow: 0 0 10px rgba(255, 24, 1, 0.3);
+    }
+    50% { 
+        background: rgba(255, 24, 1, 0.5); 
+        box-shadow: 0 0 16px rgba(255, 24, 1, 0.6);
+        color: #fff;
+    }
+}
+
+@keyframes pulse-border {
+    0% { border-color: var(--panel-border); }
+    100% { border-color: var(--yellow-sector); }
+}
+
+@keyframes slide-in {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.blinker-green {
+    width: 6px;
+    height: 6px;
+    background-color: var(--green-personal);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--green-personal);
+    animation: flash 1s infinite;
+}
+
+/* Data Source Toggle Switch */
+.source-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.source-buttons {
+    display: flex;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+}
+
+.source-btn {
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-gray);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.source-btn:hover {
+    color: var(--text-white);
+}
+
+.source-btn.active {
+    background: var(--f1-red);
+    color: var(--text-white);
+    box-shadow: 0 0 10px rgba(255, 24, 1, 0.45);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive Scaling Rules */
+@media (max-width: 1400px) {
+    .dashboard-grid {
+        grid-template-columns: 310px 1fr 290px;
+    }
+}
+
+/* Mobile Tab Navigation Bar (default hidden on desktop) */
+.mobile-nav-tabs {
+    display: none;
+}
+
+/* Tablet Layout (768px to 1200px) */
+@media (max-width: 1200px) and (min-width: 769px) {
+    .dashboard-grid {
+        grid-template-columns: 300px 1fr;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        height: calc(100vh - var(--header-height) - 36px);
+        overflow: hidden;
+    }
+    
+    .panel-left {
+        grid-row: 1 / 3;
+    }
+    
+    .panel-center {
+        grid-row: 1 / 2;
+    }
+    
+    .panel-right {
+        grid-row: 2 / 3;
+        grid-column: 2 / 3;
+        flex-direction: row !important;
+        gap: 20px;
+    }
+    
+    .selected-driver-banner, .telemetry-core-grid, .pedal-inputs-card, .strategy-stats-grid, .telemetry-chart-container, .constructors-standings-card {
+        flex: 1;
+        border: none !important;
+        padding: 4px 10px !important;
+        margin: 0 !important;
+    }
+    
+    .constructors-standings-card {
+        display: none; /* Hide constructors standings on tablet to prevent clutter */
+    }
+}
+
+/* Mobile Layout (<768px) */
+@media (max-width: 768px) {
+    body {
+        overflow-y: auto;
+    }
+    
+    .app-container {
+        padding: 8px;
+        gap: 8px;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .app-header {
+        height: auto;
+        flex-direction: column;
+        padding: 14px;
+        gap: 12px;
+        align-items: stretch;
+    }
+    
+    .logo-area {
+        justify-content: center;
+    }
+    
+    .global-info-grid {
+        justify-content: space-around;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .flag-center {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .flag-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 4px;
+    }
+    
+    .flag-btn {
+        padding: 6px 10px;
+        font-size: 10px;
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .sim-config {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    
+    /* Layout panels mapping to overlays */
+    .dashboard-grid {
+        display: block;
+        position: relative;
+        height: calc(100vh - 240px); /* fit remaining space cleanly */
+        min-height: 480px;
+        overflow: hidden;
+        margin-bottom: 72px; /* Space for fixed bottom nav */
+    }
+    
+    .panel-left, .panel-center, .panel-right {
+        position: absolute !important;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(12px) scale(0.98);
+        transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex !important;
+        background: var(--bg-secondary);
+        z-index: 1;
+    }
+    
+    .panel-left.mobile-active, 
+    .panel-center.mobile-active, 
+    .panel-right.mobile-active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        position: relative !important;
+        z-index: 10;
+    }
+    
+    /* Canvas styling responsive scaling */
+    #track-canvas {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 500px;
+        aspect-ratio: 7/5;
+    }
+    
+    .canvas-wrapper {
+        padding: 4px;
+    }
+    
+    .logs-card {
+        height: 140px;
+    }
+    
+    .telemetry-chart-container {
+        height: 130px;
+    }
+    
+    /* Sleek bottom glass tab navigation bar */
+    .mobile-nav-tabs {
+        display: flex;
+        position: fixed;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        height: 52px;
+        background: rgba(244, 241, 234, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--panel-border);
+        border-radius: 26px;
+        z-index: 9999;
+        padding: 3px;
+        box-shadow: 0 8px 24px rgba(139, 126, 105, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+    
+    .nav-tab-btn {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--text-gray);
+        font-family: var(--font-sans);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        border-radius: 23px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .nav-tab-btn.active {
+        background: var(--f1-red);
+        color: var(--text-white);
+        box-shadow: 0 0 14px rgba(255, 24, 1, 0.45);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+    
+    .constructors-standings-card {
+        display: none; /* Hide constructors standings on mobile to avoid overcrowding */
+    }
+}

@@ -1,0 +1,11 @@
+# System Files
+.DS_Store
+Thumbs.db
+
+# Firebase Log Files
+firebase-debug.log
+.firebase/
+
+# Local Dev Files
+node_modules/
+.vscode/
